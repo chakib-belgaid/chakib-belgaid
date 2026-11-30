@@ -4,7 +4,7 @@ Applied AI engineer (Ph.D.). Lead AI Engineer at [MCQ Scan](https://mcq-scan.com
 
 My work connects product craft with measurable systems: local AI should remain useful without giving up privacy, developer tooling should preserve evidence, and energy claims should be reproducible before they are optimized.
 
-[Portfolio](https://chakib-belgaid.github.io) · [LinkedIn](https://linkedin.com/in/chakib-belgaid) · [Email](mailto:chakib.belgaid@gmail.com)
+[Portfolio](https://chakibbelgaid.com) · [LinkedIn](https://linkedin.com/in/chakib-belgaid) · [Email](mailto:chakib.belgaid@gmail.com)
 
 ## Featured work
 
@@ -47,7 +47,7 @@ An offline-first Android app that turns local EPUB and PDF books into synchroniz
   </tr>
 </table>
 
-These are API 36 captures of the production Compose UI using deterministic QA data. [Read the case study](https://chakib-belgaid.github.io/work/whispbook) · [Download the latest Android release](https://github.com/chakib-belgaid/whisper-book/releases/latest)
+These are API 36 captures of the production Compose UI using deterministic QA data. [Read the case study](https://chakibbelgaid.com/work/whispbook) · [Download the latest Android release](https://github.com/chakib-belgaid/whisper-book/releases/latest)
 
 `Kotlin` · `Jetpack Compose` · `Room` · `WorkManager` · `Media3` · `Supertonic 3` · `sherpa-onnx`
 
@@ -68,7 +68,7 @@ A protocol-first measurement spine for reproducible energy and system-telemetry 
   </tr>
 </table>
 
-The captures above use deterministic/synthetic values to verify the daemon, client, and reporting workflow. They are not physical-hardware measurements or per-process energy claims. [Read the case study](https://chakib-belgaid.github.io/work/wattch)
+The captures above use deterministic/synthetic values to verify the daemon, client, and reporting workflow. They are not physical-hardware measurements or per-process energy claims. [Read the case study](https://chakibbelgaid.com/work/wattch)
 
 `Rust` · `Linux RAPL` · `Unix sockets` · `Python` · `pyJoules API` · `VS Code` · `Replayable traces`
 
@@ -76,7 +76,7 @@ The captures above use deterministic/synthetic values to verify the daemon, clie
 
 Updated October 2026. Project implementation languages are distinct from my level of expertise in each language.
 
-### [AgentDiet](https://chakib-belgaid.github.io/work/mcq-scan/#agentdiet)
+### [AgentDiet](https://chakibbelgaid.com/work/mcq-scan/#agentdiet)
 
 **Professional work · demonstrator and funded proposal**
 
@@ -84,7 +84,7 @@ I conceived an agent-governance project at MCQ Scan: signed Biscuit tokens, atte
 
 The demonstrator validates simulated authorizations; MCP/A2A integration is the project target.
 
-### [Store Chat](https://chakib-belgaid.github.io/work/mcq-scan/#store-chat)
+### [Store Chat](https://chakibbelgaid.com/work/mcq-scan/#store-chat)
 
 **Professional work · structured-output evaluation**
 
@@ -132,7 +132,7 @@ I use AI coding assistants regularly and review and validate their output. Wattc
 
 ## Other selected work
 
-- **[Fractal Brushes](https://github.com/chakib-belgaid/fractal-brushes)** — generative fractal and symmetry backgrounds. [Live demo](https://chakib-belgaid.github.io/fractal-brushes/)
+- **[Fractal Brushes](https://github.com/chakib-belgaid/fractal-brushes)** — generative fractal and symmetry backgrounds. [Live demo](https://chakibbelgaid.com/fractal-brushes/)
 - **[jreferral](https://github.com/chakib-belgaid/jreferral)** — recommends energy-efficient JVM configurations for Java software.
 - **[IJoules](https://github.com/chakib-belgaid/IJoules)** — measures energy consumption of Python code on macOS / Intel CPU.
 
