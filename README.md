@@ -1,34 +1,81 @@
-# Chakib Belgaid, PhD
+<p align="center">
+  <a href="https://chakibbelgaid.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme-hero-banner-dark.webp">
+      <source media="(prefers-color-scheme: light)" srcset="assets/readme-hero-banner-light.webp">
+      <img src="assets/readme-hero-banner-light.webp" width="100%" alt="Chakib Belgaid, PhD — Architectural notebook blueprint header: Applied AI & Product Engineer, Energy-Aware Infrastructure. Build AI that fits its constraints. Measure before optimizing.">
+    </picture>
+  </a>
+</p>
 
-Applied AI engineer (Ph.D.). Lead AI Engineer at [MCQ Scan](https://mcq-scan.com/), building production LLM agent systems, plus developer tools and energy-aware infrastructure.
+<p align="center">
+  <a href="https://chakibbelgaid.com"><strong>Portfolio</strong></a> &nbsp;·&nbsp;
+  <a href="https://linkedin.com/in/chakib-belgaid"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
+  <a href="https://huggingface.co/chakibmed"><strong>Hugging Face</strong></a> &nbsp;·&nbsp;
+  <a href="mailto:chakib.belgaid@gmail.com"><strong>Email</strong></a>
+</p>
 
-My work connects product craft with measurable systems: local AI should remain useful without giving up privacy, developer tooling should preserve evidence, and energy claims should be reproducible before they are optimized.
+---
 
-[Portfolio](https://chakibbelgaid.com) · [LinkedIn](https://linkedin.com/in/chakib-belgaid) · [Email](mailto:chakib.belgaid@gmail.com)
+Applied AI & product engineer (Ph.D. in Software Engineering). Lead AI Engineer at [MCQ Scan](https://mcq-scan.com/), building production LLM agent systems, local-first AI products, developer tools, and energy-aware infrastructure.
+
+My work connects product craft with measurable systems: **local AI should remain useful without giving up privacy, developer tooling should preserve evidence, and energy claims should be reproducible before they are optimized.**
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/engineering-pillars-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/engineering-pillars-light.webp">
+    <img src="assets/engineering-pillars-light.webp" width="100%" alt="Engineering Architecture — Three Pillars of Craft: 01 Local-First AI (BP Log, Whisperbook, Pocket TTS), 02 Measurable Energy (Wattch, pyRAPL, pyJoules), 03 Governed Systems (AgentDiet, Store Chat, Innovation)">
+  </picture>
+</p>
+
+---
 
 ## Featured work
 
-### [BP Log — bp-tracker](https://github.com/chakib-belgaid/bp-tracker)
+### [Wattch](https://github.com/chakib-belgaid/wattch)
 
-A phone web app that reads a blood-pressure monitor’s display from a photo, then lets the user check and correct the values before saving. Image-processing rules handle the display layout; a 10,123-parameter CNN trained on synthetic digits runs in plain JavaScript with a 54 KB weights file.
+**Trace-first energy measurement for software and AI workloads (`v0.6.2`)**
 
-Published evaluation: 91% complete readings on 55 photos from one monitor; 99.5% digit accuracy on 187 held-out digits. The full reading set guided pipeline development, so it is not an independent holdout. Median phone latency: 268 ms across three runs on an Android 10 phone.
+Wattch separates privileged hardware acquisition from unprivileged analysis. A small privileged daemon (`wattch-powerd`) reads raw, timestamped energy and OS counters — `linux-rapl`, `linux-perf-rapl`, `nvidia-nvml`, `apple-powermetrics`, Linux C-states/cgroup telemetry, and a deterministic `synthetic` backend — tracks RAPL counter wraps, and streams frames over a local Unix socket (`Protocol v0.4.0`). Unprivileged tools (`wattch` CLI, `pywattch` with a pyJoules-compatible API, pyinstrument-based profiler, Energy Tests / VS Code extension, `wattch-mcp`, `wattch-convert`, and JavaScript, Go, and Java clients) preserve source descriptors and samples as replayable traces.
 
-Readings stay in browser storage; no cloud OCR or account. Includes history, CSV/JSON export, and a review-before-save workflow.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wattch-architecture-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/wattch-architecture-light.webp">
+    <img src="assets/wattch-architecture-light.webp" width="100%" alt="Wattch privilege-split architecture: privileged wattch-powerd reading Linux RAPL, NVIDIA NVML, Apple powermetrics, and Linux OS/C-States across a Unix socket (Protocol v0.4.0) to unprivileged CLI, pywattch, Energy Profiler, Energy Tests / VS Code, wattch-mcp, and JS/Go/Java clients">
+  </picture>
+</p>
 
-`JavaScript` · `Python / PyTorch` · `Synthetic training data` · `Offline inference` · `Evaluation`
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <a href="assets/projects/wattch-core/deterministic-trace.png"><img src="assets/projects/wattch-core/deterministic-trace.png" width="100%" alt="Wattch deterministic test-daemon protocol trace"></a><br>
+      <strong>Deterministic protocol trace</strong><br><sub>Frame and sample generation through the checked-in scenario.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="assets/projects/wattch-core/energy-tests.png"><img src="assets/projects/wattch-core/energy-tests.png" width="100%" alt="Wattch Energy Tests result surface with deterministic demo values"></a><br>
+      <strong>Energy Tests</strong><br><sub>Unit-test-style time, energy-domain, and budget results in VS Code.</sub>
+    </td>
+  </tr>
+</table>
 
-### [Whispbook](https://github.com/chakib-belgaid/whispbook)
+> **Evidence & scope:** I designed the architecture and validation approach; the Rust implementation was developed with AI coding assistance. The captures above use deterministic/synthetic values to verify the daemon, client, and reporting path — they are not physical-hardware measurements or per-process energy claims. The profiler's time-share attribution is labeled as an estimate, hardware counters cover device activity across an interval rather than isolating one function automatically, and no reproducible overhead benchmark against a native RAPL reader is linked yet.
 
-A self-hosted React/FastAPI studio for importing and editing documents, assigning character voices, previewing local TTS, and exporting chapter audio, subtitles, and M4B audiobooks. Supports Kokoro, Chatterbox, and Chatterbox Turbo; an exported Python script preserves edits and synthesis settings.
+[Documentation](https://chakibbelgaid.com/wattch/) · [Case study](https://chakibbelgaid.com/work/wattch/) · [Research impact](https://chakibbelgaid.com/wattch/research-impact) · [Latest release](https://github.com/chakib-belgaid/wattch/releases/latest)
 
-The current web app does not wire a separate model-based speaker-annotation provider. The [Qwen3-4B LoRA speaker-attribution experiment](https://huggingface.co/chakibmed/whispbook-qwen3-4b-speaker-lora-speaker_lora_v1_easy_evidence_only_cleaned) is separate from the shipped studio workflow.
+`Rust` · `Linux RAPL` · `Unix sockets` · `Python` · `pywattch` · `VS Code` · `MCP` · `Replayable traces`
 
-`Python` · `FastAPI` · `React` · `TypeScript` · `Local TTS` · `Docker`
+---
 
-### [Whisperbook](https://github.com/chakib-belgaid/whisper-book)
+### [Whisperbook](https://github.com/whisperbook-app/whisper-book) & [Whispbook Studio](https://github.com/whisperbook-app/whispbook)
 
-An offline-first Android app that turns local EPUB and PDF books into synchronized, multi-voice audiobooks. Import, chapter detection, speaker attribution, Supertonic 3 synthesis, Media3 playback, read-along state, voice casting, and MP3 export all stay on the device; the runtime deliberately has no network permission.
+**Offline-first Android audiobook reader + self-hosted audiobook studio**
+
+**[Whisperbook](https://github.com/whisperbook-app/whisper-book)** turns local EPUB and PDF books into synchronized, multi-voice audiobooks directly on Android (`API 26+`, `arm64`, deliberately no `INTERNET` permission, no account, no cloud upload). A Kotlin/Compose app backed by four Rust processors over JNI & JSON contracts handles import, chapter detection, speaker attribution, SHA-256 voice packs (Supertonic 3 EN, Piper FR), Media3 playback, read-along state, voice casting, and MP3 export — with an optional self-hosted Companion.
+
+- **Speaker attribution:** A fine-tuned [Ettin 150M ranker](https://huggingface.co/chakibmed/literary-speaker-attribution-ettin-150m) scores unresolved English dialogue and abstains when uncertain — **98.6% precision** on *Pride and Prejudice* (31.7% recall vs 14.6% rules); held-out Dickens reaches **90.9% strict** (98.5% under a post-inspection surname judge).
+- **On-device performance:** **5.8–6.3× faster** on Hexagon NPU vs CPU (`80 s` vs `498 s` on Nothing Phone (3)); **424 → 3 s** correction time on a 39,561-block book after indexing Conductor.
 
 <table>
   <tr>
@@ -47,108 +94,98 @@ An offline-first Android app that turns local EPUB and PDF books into synchroniz
   </tr>
 </table>
 
-These are API 36 captures of the production Compose UI using deterministic QA data. [Read the case study](https://chakibbelgaid.com/work/whispbook) · [Download the latest Android release](https://github.com/chakib-belgaid/whisper-book/releases/latest)
+**[Whispbook Studio](https://github.com/whisperbook-app/whispbook)** is the separate self-hosted React/FastAPI web studio for editing documents, casting voices, previewing local TTS (Kokoro, Chatterbox, Chatterbox Turbo), and exporting chapter audio, subtitles, M4B audiobooks, and a reproducible Python script. The web studio does not wire a model-based speaker-annotation provider; the [Qwen3-4B LoRA speaker-attribution experiment](https://huggingface.co/chakibmed/whispbook-qwen3-4b-speaker-lora-speaker_lora_v1_easy_evidence_only_cleaned) is separate from the shipped studio workflow.
 
-`Kotlin` · `Jetpack Compose` · `Room` · `WorkManager` · `Media3` · `Supertonic 3` · `sherpa-onnx`
+> **Evidence & scope:** The mobile captures above are API 36 captures of the production Compose UI using deterministic QA data. Source is MIT-licensed under [whisperbook-app](https://github.com/whisperbook-app); Ettin 150M weights and 2,628 PDNC scenes are published on Hugging Face.
 
-### [Wattch Core](https://github.com/chakib-belgaid/wattch-core)
+[Case study](https://chakibbelgaid.com/work/whispbook/) · [Latest Android release](https://github.com/whisperbook-app/whisper-book/releases/latest) · [Ettin 150M model](https://huggingface.co/chakibmed/literary-speaker-attribution-ettin-150m)
 
-A protocol-first measurement spine for reproducible energy and system-telemetry workflows. I designed the architecture and validation approach and developed the Rust implementation with AI coding assistance. A privileged daemon acquires raw Linux RAPL or synthetic evidence, while unprivileged CLI, Python, and VS Code clients preserve source descriptors and samples in replayable artifacts. Interpretation stays outside the acquisition path. The Python client includes a pyJoules-compatible API and a pyinstrument-based profiler whose time-share attribution is labeled as an estimate, not direct per-process energy measurement.
+`Kotlin` · `Jetpack Compose` · `Rust (JNI)` · `Media3` · `ONNX Runtime` · `Supertonic 3` · `FastAPI` · `React` · `TypeScript`
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <a href="assets/projects/wattch-core/deterministic-trace.png"><img src="assets/projects/wattch-core/deterministic-trace.png" width="100%" alt="Wattch Core deterministic test-daemon protocol trace"></a><br>
-      <strong>Deterministic protocol trace</strong><br><sub>Frame and sample generation through the checked-in scenario.</sub>
-    </td>
-    <td align="center" width="50%">
-      <a href="assets/projects/wattch-core/energy-tests.png"><img src="assets/projects/wattch-core/energy-tests.png" width="100%" alt="Wattch Core Energy Tests result surface with deterministic demo values"></a><br>
-      <strong>Energy Tests</strong><br><sub>Unit-test-style time, energy-domain, and budget results in VS Code.</sub>
-    </td>
-  </tr>
-</table>
+---
 
-The captures above use deterministic/synthetic values to verify the daemon, client, and reporting workflow. They are not physical-hardware measurements or per-process energy claims. [Read the case study](https://chakibbelgaid.com/work/wattch)
+### [BP Log — bp-tracker](https://github.com/chakib-belgaid/bp-tracker)
 
-`Rust` · `Linux RAPL` · `Unix sockets` · `Python` · `pyJoules API` · `VS Code` · `Replayable traces`
+**Offline seven-segment monitor reader in 54 KB of plain JavaScript**
 
-## Recent projects and experiments
+A phone web app that reads a blood-pressure monitor's display from a photo, lets the user review and correct values before saving, and keeps all history in browser storage with CSV/JSON export — no cloud OCR, no account, and no ML runtime libraries. Image-processing rules handle display geometry; a **10,123-parameter CNN** trained solely on synthetic digits runs directly in JavaScript (`54 KB` weights file).
 
-Updated October 2026. Project implementation languages are distinct from my level of expertise in each language.
+- **Published evaluation:** **40% → 91%** complete readings on 55 real photos from one monitor; **99.5% digit accuracy** on 187 held-out digits; **268 ms** median phone latency across three runs on an Android 10 device.
+- **Caveat:** The 55-photo reading set guided pipeline development, so it is not an independent holdout; users review and confirm every reading before saving.
 
-### [AgentDiet](https://chakibbelgaid.com/work/mcq-scan/#agentdiet)
+`JavaScript` · `Python / PyTorch` · `Synthetic training data` · `Offline inference` · `Evaluation`
 
-**Professional work · demonstrator and funded proposal**
+---
 
-I conceived an agent-governance project at MCQ Scan: signed Biscuit tokens, attenuated delegations, and local Datalog checks for tool permissions. I built a Python/FastAPI demonstrator and prepared the technical proposal, market analysis, budget, and project plan. AgentDiet received a 2026 Hyper Open X grant funded by France 2030.
+## Recent projects & experiments
 
-The demonstrator validates simulated authorizations; MCP/A2A integration is the project target.
+*Updated December 2026. Project implementation languages are distinct from my level of expertise in each language.*
 
-### [Store Chat](https://chakibbelgaid.com/work/mcq-scan/#store-chat)
+### Professional work at [MCQ Scan](https://chakibbelgaid.com/work/mcq-scan/)
 
-**Professional work · structured-output evaluation**
+- **[AgentDiet](https://chakibbelgaid.com/work/mcq-scan/#agentdiet)** *(demonstrator & funded proposal)* — Conceived an agent-governance architecture built on signed Biscuit tokens, attenuated delegations, and local Datalog checks before tool execution. Built the Python/FastAPI demonstrator and prepared the technical proposal, market analysis, budget, and project plan; awarded a **2026 Hyper Open X grant funded by France 2030**. *The demonstrator validates simulated authorizations; MCP/A2A integration is the project target.*
+- **[Store Chat](https://chakibbelgaid.com/work/mcq-scan/#store-chat)** *(structured-output evaluation)* — Clothing-shopping assistant using Llama 3.1 8B LoRA, local vLLM inference, LM Format Enforcer, and Pydantic business validation. Internal evaluation separates **97% structurally valid, enum-compliant requests** from **95% semantic accuracy per attribute**. *Internal evaluation, not a public benchmark; my contribution was tool evaluation and integration, not a custom sampler.*
 
-A clothing-shopping assistant with Llama 3.1 8B LoRA, local vLLM inference, and Pydantic business validation. I evaluated constrained-decoding tools and integrated LM Format Enforcer to enforce enum values. Internal evaluation separates 97% structurally valid, enum-compliant requests from 95% semantic accuracy per attribute.
+### Recent open-source builds
 
-These are internal evaluation results, not a public benchmark. My contribution was tool evaluation and integration, not a custom sampler.
+| Project | Focus | Highlights |
+|---|---|---|
+| **[Living Notebook Portfolio](https://github.com/chakib-belgaid/living-notebook-portfolio)** | `TypeScript` · `Vite` · `Three.js` | Interactive living notebook and architectural garden powering [chakibbelgaid.com](https://chakibbelgaid.com), with an estimated per-visit carbon cost tally. |
+| **[Innovation Engine](https://github.com/chakib-belgaid/innovation) & [Web Client](https://github.com/chakib-belgaid/innovation-client)** | `TypeScript` · `Bun` · `React` · `SQLite` | Game-agnostic deterministic card-game kernel (256-bit ChaCha20 CSPRNG, text-free plugin contract, Hono HTTP/SSE/SQLite) + animated 2–4 player client covering all five expansions and synthesized Web Audio. |
+| **[Terraforming Mars · areobot](https://github.com/chakib-belgaid/terraforming-mars)** | `ONNX` · `RL / PPO` · `Node.js` · `Docker` | Self-contained local RL opponent (`~6 MiB` cross-attention PPO ONNX models) running directly inside the Node.js server with zero Python, GPU, or external APIs (`chakibmed/areobot`). |
+| **[Earcons](https://github.com/chakib-belgaid/earcons)** | `Android` · `Kotlin` | Rootless notification listener that plays per-category audio earcons while respecting Do Not Disturb, silent/vibrate, active calls, and connected watches or cars. |
 
-### Z-Image-Turbo · Android
+### Benchmarks & hardware experiments
 
-**Personal experiment · mobile diffusion inference**
+- **Z-Image-Turbo · Android** *(personal experiment · mobile diffusion)* — Porting 512×512 image generation to Nothing Phone (3): 100 runtime/precision configurations, INT8/INT4 quantization, QNN `w8a16` on Hexagon NPU, numerical checks, activation-saturation diagnosis, and calibration across diffusion steps. *Single-block timings do not establish an end-to-end generation speedup; no public repository is linked here.*
+- **[Pocket TTS Android Benchmark](https://github.com/chakib-belgaid/pocket-tts-android-benchmark)** *(public benchmark · OnePlus 6T)* — Pinned English INT8 Pocket TTS running through `sherpa-onnx` on Android 11 (CPU, 2 threads): recorded real-time factors of **0.94**, **1.01**, and **1.06** for 2, 4, and 8 diffusion steps, with audio samples and machine-readable logs. *One observed run per setting; not averages or a Whisperbook benchmark.*
+- **[Speculative decoding · MLX](https://github.com/chakib-belgaid/speculative-decoding-mlx)** *(public experiment · negative result documented)* — Compared Qwen3 4B with a Qwen3 0.6B draft model on 40 labeled speaker-classification samples on Apple Silicon. Both reached **97.5% accuracy**, but speculative decoding was **28.3% slower** in the recorded protocol. *Short outputs and per-call model loading limit the conclusion; not a steady-state serving benchmark.*
 
-Porting image generation to Nothing Phone 3: 512×512 output, a comparison of 100 runtime/precision configurations, INT8/INT4 quantization, and a QNN w8a16 path on the Hexagon NPU. The work includes numerical checks, activation-saturation diagnosis, and calibration across all diffusion steps.
-
-Experimental work described in my October dossier. Single-block timings do not establish an end-to-end generation speedup; no public repository is linked here.
-
-### [Pocket TTS Android Benchmark](https://github.com/chakib-belgaid/pocket-tts-android-benchmark)
-
-**Public benchmark · OnePlus 6T**
-
-A pinned English INT8 Pocket TTS conversion running through sherpa-onnx on Android. On a OnePlus 6T with Android 11, CPU and two threads, the recorded real-time factors are 0.94, 1.01, and 1.06 for 2, 4, and 8 diffusion steps. Audio samples and machine-readable measurements are published.
-
-One observed run per setting; not averages or a Whisperbook benchmark. RTF is generation time divided by audio duration.
-
-### [Speculative decoding · MLX](https://github.com/chakib-belgaid/speculative-decoding-mlx)
-
-**Public experiment · negative result documented**
-
-Compared Qwen3 4B with a Qwen3 0.6B draft model on 40 labeled speaker-classification samples. Both paths reached 97.5% accuracy, but speculative decoding was 28.3% slower in the recorded protocol.
-
-Short outputs and model loading inside each timed call limit the conclusion. This is not a steady-state serving benchmark.
-
-## Experience and engineering practice
-
-At Inria, on an ANR project with Qarnot Computing as the industrial partner, I contributed to deploying PowerAPI on Qarnot’s infrastructure and reduced its binary size by roughly 300×.
-
-I co-founded a serious-games advertising startup, led six employees and two interns, and delivered two Unity games after winning Ooredoo T-Start in 2014. Our 2016 national campaign attracted more than 300,000 unique subscriber numbers.
-
-I lead a two-person technical team under the CTO, across multi-agent workflows, APIs, interfaces, and deployment. A dependency graph, smaller-model routing, and caching reduced end-to-end workflow processing time by 60% in internal measurements.
-
-Python is my strongest language. I build APIs and AI workflows with FastAPI, Django, Pydantic, React, and TypeScript, and deliver with Docker, GitHub Actions, and GCP.
-
-My inference experience includes local vLLM, MLX on Apple Silicon, LoRA, quantization, and calibration. I distinguish that experimental work from specialist operation of GPU LLM servers in production.
-
-I use AI coding assistants regularly and review and validate their output. Wattch’s Rust implementation was developed with AI assistance; my Rust skill is reading and understanding code, not Python-level fluency.
-
-## Other selected work
-
-- **[Fractal Brushes](https://github.com/chakib-belgaid/fractal-brushes)** — generative fractal and symmetry backgrounds. [Live demo](https://chakibbelgaid.com/fractal-brushes/)
-- **[jreferral](https://github.com/chakib-belgaid/jreferral)** — recommends energy-efficient JVM configurations for Java software.
-- **[IJoules](https://github.com/chakib-belgaid/IJoules)** — measures energy consumption of Python code on macOS / Intel CPU.
+---
 
 ## Research foundation
 
-![Visual map of Chakib Belgaid's PhD thesis on energy-aware software engineering](assets/thesis-brain-map-ai.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/thesis-brain-map-ai-dark.webp">
+    <source media="(prefers-color-scheme: light)" srcset="assets/thesis-brain-map-ai.png">
+    <img src="assets/thesis-brain-map-ai.png" width="100%" alt="Architectural blueprint map of Chakib Belgaid's PhD thesis on Sustainability in IT and Green Coding: Measure (Energy Profiling, Benchmarks — pyRAPL, pyJoules, PowerAPI), Test (Reproducibility, Accuracy), and Optimize (Programming Languages & Runtimes — JVM, Python, Web Services)">
+  </picture>
+</p>
 
-My PhD work focused on energy-aware software engineering: measurement, benchmarking, testing, optimization, language/runtime behavior, and reproducibility. Wattch Core carries that foundation into developer infrastructure with an explicit acquisition boundary, typed evidence, deterministic validation, and replayable traces.
+My Ph.D. at the University of Lille / Inria focused on energy-aware software engineering: measurement, benchmarking, testing, optimization, language/runtime behavior, and reproducibility. That work produced open-source energy measurement libraries — **[pyRAPL](https://github.com/powerapi-ng/pyRAPL)**, **[pyJoules](https://github.com/powerapi-ng/pyJoules)**, **[Jouleit](https://github.com/powerapi-ng/jouleit)**, and **[JouleHunter](https://github.com/powerapi-ng/joulehunter)** — later adopted in independent studies across sustainable software engineering, ML, and LLM energy research (documented on the **[Wattch Research Impact](https://chakibbelgaid.com/wattch/research-impact)** page). [Wattch](https://github.com/chakib-belgaid/wattch) carries that foundation into developer infrastructure with an explicit acquisition boundary, typed evidence, deterministic validation, and replayable traces.
 
 - **[chakib_belgaid_thesis](https://github.com/chakib-belgaid/chakib_belgaid_thesis)** — thesis source and materials.
+- **[jreferral](https://github.com/chakib-belgaid/jreferral)** — recommends energy-efficient JVM configurations for Java software.
+- **[IJoules](https://github.com/chakib-belgaid/IJoules)** — measures energy consumption of Python code on macOS / Intel CPU.
+- Diagram sources: [thesisBrainMap.svg](assets/thesisBrainMap.svg) · [thesisBrainMap.drawio](assets/thesisBrainMap.drawio)
 
-Source: [thesisBrainMap.svg](assets/thesisBrainMap.svg) · [thesisBrainMap.drawio](assets/thesisBrainMap.drawio)
+---
+
+## Experience & engineering practice
+
+| Period | Role & Organization | Highlights |
+|---|---|---|
+| **2024–present** | **Lead AI Engineer · MCQ Scan** | Lead a two-person technical team under the CTO across multi-agent workflows, APIs, interfaces, serverless client packaging, and deployment. A dependency graph, smaller-model routing, and caching reduced end-to-end workflow processing time by **60%** in internal measurements. |
+| **2022–2024** | **Research Engineer · Inria (with Qarnot Computing)** | Contributed to adapting and deploying PowerAPI / HWPC sensors on Qarnot's infrastructure on an ANR project, reducing binary size by roughly **300×**. |
+| **2018–2022** | **Ph.D. Candidate · University of Lille / Inria & Davidson Consulting** | Research and open-source tooling for measuring, benchmarking, and optimizing software energy consumption (`pyRAPL`, `pyJoules`, runtime studies). |
+| **2014–2018** | **Co-founder & CTO · Funecs** | Led six employees and two interns at a serious-games advertising startup; delivered two Unity games after winning Ooredoo T-Start (2014). Our 2016 national campaign drew **300,000+ unique subscriber numbers**. |
+
+- **Core stack:** Python is my strongest language. I build APIs, interfaces, and AI workflows with FastAPI, Django, Pydantic, React, and TypeScript, and deliver with Docker, GitHub Actions, and GCP.
+- **Inference & ML:** Hands-on work with local vLLM, MLX on Apple Silicon, ONNX Runtime, LoRA fine-tuning, quantization, and calibration — distinguished clearly from specialist operation of production GPU LLM clusters.
+- **AI-assisted engineering:** I use AI coding assistants regularly and review and validate their output. Wattch's Rust implementation was developed with AI assistance; my Rust skill is reading and understanding code, not Python-level fluency.
+
+### Other selected work
+
+- **[Fractal Brushes](https://github.com/chakib-belgaid/fractal-brushes)** — generative fractal and symmetry backgrounds ([live demo](https://chakibbelgaid.com/fractal-brushes/)).
+- **[Voxel Garden](https://github.com/chakib-belgaid/voxel-garden)** — interactive voxel portfolio with explicit ASCII, live, and game energy modes.
+- **[Vintage Letters](https://github.com/chakib-belgaid/vintage-letters)** — interactive vintage postcard and letter studio built with React and Vite.
+
+---
 
 ## Engineering taste
 
-- Measurable before optimized.
-- Local-first when possible.
-- Explicit about uncertainty and overhead.
-- Useful to developers, not only impressive in demos.
+- **Measurable before optimized.**
+- **Local-first when possible.**
+- **Explicit about uncertainty and overhead.**
+- **Useful to developers, not only impressive in demos.**
