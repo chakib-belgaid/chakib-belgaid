@@ -72,9 +72,10 @@ Wattch separates privileged hardware acquisition from unprivileged analysis. A s
 
 **Offline-first Android audiobook reader + self-hosted audiobook studio**
 
-**[Whisperbook](https://github.com/whisperbook-app/whisper-book)** turns local EPUB and PDF books into synchronized, multi-voice audiobooks directly on Android (`API 26+`, `arm64`, deliberately no `INTERNET` permission, no account, no cloud upload). A Kotlin/Compose app backed by four Rust processors over JNI & JSON contracts handles import, chapter detection, speaker attribution, SHA-256 voice packs (Supertonic 3 EN, Piper FR), Media3 playback, read-along state, voice casting, and MP3 export — with an optional self-hosted Companion.
+**[Whisperbook](https://github.com/whisperbook-app/whisper-book)** turns local EPUB and PDF books into synchronized, multi-voice audiobooks directly on Android (`API 26+`, `arm64`, no account, no cloud upload; the original prototype deliberately had no `INTERNET` permission). A Kotlin/Compose app backed by four Rust processors over JNI & JSON contracts handles import, chapter detection, speaker attribution, SHA-256 voice packs (Supertonic 3 EN, Piper FR), Media3 playback, read-along state, voice casting, and MP3 export — with an optional self-hosted Companion.
 
 - **Speaker attribution:** A fine-tuned [Ettin 150M ranker](https://huggingface.co/chakibmed/literary-speaker-attribution-ettin-150m) scores unresolved English dialogue and abstains when uncertain — **98.6% precision** on *Pride and Prejudice* (31.7% recall vs 14.6% rules); held-out Dickens reaches **90.9% strict** (98.5% under a post-inspection surname judge).
+- **Modular app ([whisperbook-android](https://github.com/whisperbook-app/whisperbook-android)):** Since `2.2` (Dec 2026), voices and models install as separate model packs from a catalog, and voice routing follows each pack's capabilities. Model downloads, HTTPS imports and the optional paired Companion are the only network paths; playback of installed books stays offline.
 - **On-device performance:** **5.8–6.3× faster** on Hexagon NPU vs CPU (`80 s` vs `498 s` on Nothing Phone (3)); **424 → 3 s** correction time on a 39,561-block book after indexing Conductor.
 
 <table>
@@ -104,6 +105,19 @@ Wattch separates privileged hardware acquisition from unprivileged analysis. A s
 
 ---
 
+### Game AI: [Areobot](https://github.com/chakib-belgaid/terraforming-mars) & [innobot](https://github.com/chakib-belgaid/innobot)
+
+**Reinforcement-learning opponents for two board games, served as small ONNX models inside the game server**
+
+- **[Areobot](https://areobot.onrender.com/)** *(Terraforming Mars fork · [play it live](https://areobot.onrender.com/))* — Three selectable difficulties: a rule-based **Easy** bot, **Medium** (`v3-ppo-pilot-i6`, per-card cross-attention, `5.9 MiB` ONNX) and **Hard** (`v4-ppo-i8`, adds per-tile board attention, award-race and endgame features, `6.0 MiB` ONNX). On **1,536** untouched seeded games across all 12 boards, 2–5 players, with and without draft, v4 beat v3 in all 8 cells by **+6.5 ± 1.0 pp** above seat parity (`z = +6.48`). A decision averages **3.38 ms** in Node.js `onnxruntime-web` (WASM) on an M5. Weights: [chakibmed/areobot](https://huggingface.co/chakibmed/areobot); self-play data: [areobot-selfplay-games](https://huggingface.co/datasets/chakibmed/areobot-selfplay-games); Docker images with a zero-recording default and an opt-in training variant.
+- **[innobot](https://github.com/chakib-belgaid/innobot)** *(Innovation Ultimate · all six sets, 705 cards)* — A single TypeScript encoder and a PyTorch PPO league exported to ONNX (the promoted v2 model averages `0.54 ms`/decision on one CPU thread). Human playtesting showed the first bot wasting about a quarter of its card activations; a leak-safe probe (tests a move without seeing hidden information) plus a small shaping penalty cut wasted activations from **25.6% to 5.4%** on the same 40 starting deals. On an untouched 864-game bank, `v3-base` beat `v1-base` by **+7.5 ± 1.6 pp** above seat parity (2-player win rate **62.5%**).
+
+> **Evidence & scope:** All strength figures are bot-vs-bot on held-out seeds. Strength against skilled human players is **not yet measured** for either bot. Fan expansions are out of Areobot's training distribution; bots play them legally.
+
+`PyTorch` · `PPO` · `ONNX Runtime (WASM)` · `TypeScript` · `Bun` · `Docker` · `Hugging Face`
+
+---
+
 ### [BP Log — bp-tracker](https://github.com/chakib-belgaid/bp-tracker)
 
 **Offline seven-segment monitor reader in 54 KB of plain JavaScript**
@@ -123,7 +137,7 @@ A phone web app that reads a blood-pressure monitor's display from a photo, lets
 
 ### Professional work at [MCQ Scan](https://chakibbelgaid.com/work/mcq-scan/)
 
-- **[AgentDiet](https://chakibbelgaid.com/work/mcq-scan/#agentdiet)** *(demonstrator & funded proposal)* — Conceived an agent-governance architecture built on signed Biscuit tokens, attenuated delegations, and local Datalog checks before tool execution. Built the Python/FastAPI demonstrator and prepared the technical proposal, market analysis, budget, and project plan; awarded a **2026 Hyper Open X grant funded by France 2030**. *The demonstrator validates simulated authorizations; MCP/A2A integration is the project target.*
+- **[Leastward](https://leastward.dev/)** *(started as AgentDiet · funded proposal → [public project](https://github.com/Mcqscan/leastward))* — Conceived the agent-governance architecture: signed Biscuit tokens, attenuated delegations, and local Datalog checks before an MCP server runs a tool. Built the original Python/FastAPI demonstrator and wrote the technical proposal, market analysis, budget, and project plan; awarded a **2026 Hyper Open X grant funded by France 2030**. *The original demonstrator simulated authorization decisions; the public project now has a Rust core and a Python package.*
 - **[Store Chat](https://chakibbelgaid.com/work/mcq-scan/#store-chat)** *(structured-output evaluation)* — Clothing-shopping assistant using Llama 3.1 8B LoRA, local vLLM inference, LM Format Enforcer, and Pydantic business validation. Internal evaluation separates **97% structurally valid, enum-compliant requests** from **95% semantic accuracy per attribute**. *Internal evaluation, not a public benchmark; my contribution was tool evaluation and integration, not a custom sampler.*
 
 ### Recent open-source builds
@@ -131,8 +145,9 @@ A phone web app that reads a blood-pressure monitor's display from a photo, lets
 | Project | Focus | Highlights |
 |---|---|---|
 | **[Living Notebook Portfolio](https://github.com/chakib-belgaid/living-notebook-portfolio)** | `TypeScript` · `Vite` · `Three.js` | Interactive living notebook and architectural garden powering [chakibbelgaid.com](https://chakibbelgaid.com), with an estimated per-visit carbon cost tally. |
-| **[Innovation Engine](https://github.com/chakib-belgaid/innovation) & [Web Client](https://github.com/chakib-belgaid/innovation-client)** | `TypeScript` · `Bun` · `React` · `SQLite` | Game-agnostic deterministic card-game kernel (256-bit ChaCha20 CSPRNG, text-free plugin contract, Hono HTTP/SSE/SQLite) + animated 2–4 player client covering all five expansions and synthesized Web Audio. |
-| **[Terraforming Mars · areobot](https://github.com/chakib-belgaid/terraforming-mars)** | `ONNX` · `RL / PPO` · `Node.js` · `Docker` | Self-contained local RL opponent (`~6 MiB` cross-attention PPO ONNX models) running directly inside the Node.js server with zero Python, GPU, or external APIs (`chakibmed/areobot`). |
+| **[Innovation Engine](https://github.com/chakib-belgaid/innovation) & [Web Client](https://github.com/chakib-belgaid/innovation-client)** | `TypeScript` · `Bun` · `React` · `SQLite` | Game-agnostic deterministic card-game kernel (256-bit ChaCha20 CSPRNG, text-free plugin contract, Hono HTTP/SSE/SQLite) with per-seat hidden-information views, a public spectator view and move-by-move replays + animated 2–4 player client covering all five expansions, Web Push turn alerts, a dogma stepper and synthesized Web Audio. Bot opponent: [innobot](#game-ai-areobot--innobot). |
+| **[Terraforming Mars · areobot](https://github.com/chakib-belgaid/terraforming-mars)** | `ONNX` · `RL / PPO` · `Node.js` · `Docker` | Self-contained local RL opponent (`~6 MiB` cross-attention PPO ONNX models) running directly inside the Node.js server with zero Python, GPU, or external APIs. Easy / Medium / Hard seats, [live demo](https://areobot.onrender.com/), [weights](https://huggingface.co/chakibmed/areobot). Details: [Game AI](#game-ai-areobot--innobot). |
+| **[mcpfs · per-server tool filters](https://github.com/openai/mcpfs/pull/39)** | `Open-source contribution` · `MCP` | Proposed per-server allow and deny lists for OpenAI's mcpfs, so filtered tools stay out of an agent's directory and search results. *Pull request open, not merged.* |
 | **[Earcons](https://github.com/chakib-belgaid/earcons)** | `Android` · `Kotlin` | Rootless notification listener that plays per-category audio earcons while respecting Do Not Disturb, silent/vibrate, active calls, and connected watches or cars. |
 
 ### Benchmarks & hardware experiments
