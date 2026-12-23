@@ -3,13 +3,14 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/readme-hero-banner-dark.webp">
       <source media="(prefers-color-scheme: light)" srcset="assets/readme-hero-banner-light.webp">
-      <img src="assets/readme-hero-banner-light.webp" width="100%" alt="Chakib Belgaid, PhD — Architectural notebook blueprint header: Applied AI & Product Engineer, Energy-Aware Infrastructure. Build AI that fits its constraints. Measure before optimizing.">
+      <img src="assets/readme-hero-banner-light.webp" width="100%" alt="Chakib Belgaid, PhD — Watercolor notebook header featuring a winding valley river and origami fox in a paper canoe: Applied AI & Product Engineer, Energy-Aware Infrastructure. I build AI that fits its constraints, then I measure it.">
     </picture>
   </a>
 </p>
 
 <p align="center">
   <a href="https://chakibbelgaid.com"><strong>Portfolio</strong></a> &nbsp;·&nbsp;
+  <a href="https://chakibbelgaid.com/writing/"><strong>Writing</strong></a> &nbsp;·&nbsp;
   <a href="https://linkedin.com/in/chakib-belgaid"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
   <a href="https://huggingface.co/chakibmed"><strong>Hugging Face</strong></a> &nbsp;·&nbsp;
   <a href="mailto:chakib.belgaid@gmail.com"><strong>Email</strong></a>
@@ -25,7 +26,7 @@ My work connects product craft with measurable systems: **local AI should remain
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/engineering-pillars-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset="assets/engineering-pillars-light.webp">
-    <img src="assets/engineering-pillars-light.webp" width="100%" alt="Engineering Architecture — Three Pillars of Craft: 01 Local-First AI (BP Log, Whisperbook, Pocket TTS), 02 Measurable Energy (Wattch, pyRAPL, pyJoules), 03 Governed Systems (AgentDiet, Store Chat, Innovation)">
+    <img src="assets/engineering-pillars-light.webp" width="100%" alt="Three Pillars of Craft (watercolor-and-ink field guide): 01 Local-First AI (Whisperbook, BP Log, Pocket TTS), 02 Measurable Energy (Wattch, Rattle zlib, pyJoules), 03 Governed Agents & Game AI (Leastward, Areobot, innobot)">
   </picture>
 </p>
 
@@ -144,14 +145,17 @@ A phone web app that reads a blood-pressure monitor's display from a photo, lets
 
 | Project | Focus | Highlights |
 |---|---|---|
-| **[Living Notebook Portfolio](https://github.com/chakib-belgaid/living-notebook-portfolio)** | `TypeScript` · `Vite` · `Three.js` | Interactive living notebook and architectural garden powering [chakibbelgaid.com](https://chakibbelgaid.com), with an estimated per-visit carbon cost tally. |
+| **[Living Notebook Portfolio](https://github.com/chakib-belgaid/living-notebook-portfolio)** | `Astro` · `TypeScript` · `Three.js` | A watercolor-and-ink river valley with seven towns powering [chakibbelgaid.com](https://chakibbelgaid.com), with an estimated per-visit carbon cost cloud and writing. |
+| **[Borrowed Wings](https://github.com/chakib-belgaid/borrowed-wings) & [Borrowed Shapes](https://github.com/chakib-belgaid/borrowed-shapes-game)** | `WebGL 2` · `TypeScript` · `Browser games` | Interactive constraint-driven worlds: a reversible 3D origami pop-up book guiding a folded fox home ([play](https://chakibbelgaid.com/borrowed-wings/)), and an ink-drawn coastal adventure for a shadow and a spark ([play](https://chakibbelgaid.com/borrowed-shapes-game/)). |
+| **[Wayrune](https://github.com/chakib-belgaid/wayrune)** | `JavaScript` · `Canvas` · `Zero-dependency` | Single-map (`960 × 700` tiles, no loading screens) open-world browser game where a runemaster drives a van and commands elementals — no build step, no dependencies. |
 | **[Innovation Engine](https://github.com/innovation-gift/innovation) & [Web Client](https://github.com/innovation-gift/innovation-client)** | `TypeScript` · `Bun` · `React` · `SQLite` | Game-agnostic deterministic card-game kernel (256-bit ChaCha20 CSPRNG, text-free plugin contract, Hono HTTP/SSE/SQLite) with per-seat hidden-information views, a public spectator view and move-by-move replays + animated 2–4 player client covering all five expansions, Web Push turn alerts, a dogma stepper and synthesized Web Audio. Bot opponent: [innobot](#game-ai-areobot--innobot). |
 | **[Terraforming Mars · areobot](https://github.com/chakib-belgaid/terraforming-mars)** | `ONNX` · `RL / PPO` · `Node.js` · `Docker` | Self-contained local RL opponent (`~6 MiB` cross-attention PPO ONNX models) running directly inside the Node.js server with zero Python, GPU, or external APIs. Easy / Medium / Hard seats, [live demo](https://areobot.onrender.com/), [weights](https://huggingface.co/chakibmed/areobot). Details: [Game AI](#game-ai-areobot--innobot). |
 | **[mcpfs · per-server tool filters](https://github.com/openai/mcpfs/pull/39)** | `Open-source contribution` · `MCP` | Proposed per-server allow and deny lists for OpenAI's mcpfs, so filtered tools stay out of an agent's directory and search results. *Pull request open, not merged.* |
 | **[Earcons](https://github.com/chakib-belgaid/earcons)** | `Android` · `Kotlin` | Rootless notification listener that plays per-category audio earcons while respecting Do Not Disturb, silent/vibrate, active calls, and connected watches or cars. |
 
-### Benchmarks & hardware experiments
+### Writing, benchmarks & hardware experiments
 
+- **[Rattle verified `zlib`: energy & tokens measured](https://github.com/chakib-belgaid/rattle-zlib-energy)** *(public benchmark & articles · [Where the joules go](https://chakibbelgaid.com/writing/rattle-zlib-energy/) · [Where the tokens go](https://chakibbelgaid.com/writing/rattle-zlib-tokens/))* — Bare-metal Linux Intel RAPL benchmarks of Anthropic's Rattle verified `zlib` against PGO Rust (`zlib-rs`, `miniz_oxide`) and CPython/`zlib 1.3`. On six non-Silesia files (`30.6 MB`/pass, 2 runs × 12 paired blocks), `rattle-faster` uses **44.5%–48.1% less** CPU package energy above idle than PGO `zlib-rs` (with 3.3%–18.1% smaller archives) and **72.0%–75.4% less** than Python/`zlib 1.3`; at L6, disabling proof checking leaves runtime energy unchanged (`1.007` ratio), while a clean proved Bazel build costs **26,088 J** (`212.3 s`) vs **233 J** (`3.1 s`) unproved (**93.5–138.9×**). In the codebase itself, proofs are **58%** of the non-comment text vs **13.5%** executable code. *Single host (Intel Core i7-11700F, Linux 7.0); decompression proof-toggle result is provisional; clean proved build also re-checks Rattle's logic and standard library.*
 - **Z-Image-Turbo · Android** *(personal experiment · mobile diffusion)* — Porting 512×512 image generation to Nothing Phone (3): 100 runtime/precision configurations, INT8/INT4 quantization, QNN `w8a16` on Hexagon NPU, numerical checks, activation-saturation diagnosis, and calibration across diffusion steps. *Single-block timings do not establish an end-to-end generation speedup; no public repository is linked here.*
 - **[Pocket TTS Android Benchmark](https://github.com/chakib-belgaid/pocket-tts-android-benchmark)** *(public benchmark · OnePlus 6T)* — Pinned English INT8 Pocket TTS running through `sherpa-onnx` on Android 11 (CPU, 2 threads): recorded real-time factors of **0.94**, **1.01**, and **1.06** for 2, 4, and 8 diffusion steps, with audio samples and machine-readable logs. *One observed run per setting; not averages or a Whisperbook benchmark.*
 - **[Speculative decoding · MLX](https://github.com/chakib-belgaid/speculative-decoding-mlx)** *(public experiment · negative result documented)* — Compared Qwen3 4B with a Qwen3 0.6B draft model on 40 labeled speaker-classification samples on Apple Silicon. Both reached **97.5% accuracy**, but speculative decoding was **28.3% slower** in the recorded protocol. *Short outputs and per-call model loading limit the conclusion; not a steady-state serving benchmark.*
@@ -164,7 +168,7 @@ A phone web app that reads a blood-pressure monitor's display from a photo, lets
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/thesis-brain-map-ai-dark.webp">
     <source media="(prefers-color-scheme: light)" srcset="assets/thesis-brain-map-ai.png">
-    <img src="assets/thesis-brain-map-ai.png" width="100%" alt="Architectural blueprint map of Chakib Belgaid's PhD thesis on Sustainability in IT and Green Coding: Measure (Energy Profiling, Benchmarks — pyRAPL, pyJoules, PowerAPI), Test (Reproducibility, Accuracy), and Optimize (Programming Languages & Runtimes — JVM, Python, Web Services)">
+    <img src="assets/thesis-brain-map-ai.png" width="100%" alt="Watercolor-and-ink visual map of Chakib Belgaid's PhD thesis on Sustainability in IT and Green Coding: Measure (Energy Profiling, Benchmarks — pyRAPL, pyJoules, PowerAPI), Test (Reproducibility, Accuracy), and Optimize (Programming Languages & Runtimes — JVM, Python, Web Services)">
   </picture>
 </p>
 
