@@ -21,14 +21,14 @@
                         <rect x="0" y="0" width="460" height="8" fill="white" rx="5"/>
                     </mask>
                     <rect mask="url(#languages-bar)" x="0" y="0" width="0" height="8" fill="#d1d5da"/>
-                    <rect mask="url(#languages-bar)" x="0" y="0" width="194.17040336938354" height="8" fill="#DA5B0B"/>
-                    <rect mask="url(#languages-bar)" x="194.17040336938354" y="0" width="72.46362544114461" height="8" fill="#3572A5"/>
-                    <rect mask="url(#languages-bar)" x="266.63402881052815" y="0" width="61.72529713041576" height="8" fill="#555555"/>
-                    <rect mask="url(#languages-bar)" x="328.3593259409439" y="0" width="54.027615221865986" height="8" fill="#3D6117"/>
-                    <rect mask="url(#languages-bar)" x="382.3869411628099" y="0" width="35.30728479816603" height="8" fill="#e34c26"/>
-                    <rect mask="url(#languages-bar)" x="417.6942259609759" y="0" width="23.256254552680407" height="8" fill="#3178c6"/>
-                    <rect mask="url(#languages-bar)" x="440.9504805136563" y="0" width="11.002640096518387" height="8" fill="#f1e05a"/>
-                    <rect mask="url(#languages-bar)" x="451.95312061017466" y="0" width="8.04687938982529" height="8" fill="#dea584"/>
+                    <rect mask="url(#languages-bar)" x="0" y="0" width="175.12531500199904" height="8" fill="#DA5B0B"/>
+                    <rect mask="url(#languages-bar)" x="175.12531500199904" y="0" width="79.08574445004933" height="8" fill="#3572A5"/>
+                    <rect mask="url(#languages-bar)" x="254.21105945204837" y="0" width="67.37251974495157" height="8" fill="#555555"/>
+                    <rect mask="url(#languages-bar)" x="321.583579197" y="0" width="58.97058001384943" height="8" fill="#3D6117"/>
+                    <rect mask="url(#languages-bar)" x="380.55415921084943" y="0" width="38.52983254771503" height="8" fill="#e34c26"/>
+                    <rect mask="url(#languages-bar)" x="419.0839917585644" y="0" width="25.383959930295877" height="8" fill="#3178c6"/>
+                    <rect mask="url(#languages-bar)" x="444.4679516888603" y="0" width="8.783085149526224" height="8" fill="#dea584"/>
+                    <rect mask="url(#languages-bar)" x="453.2510368383865" y="0" width="6.7489631616134735" height="8" fill="#f1e05a"/>
                 </svg>
                 <div class="row fill-width">
                     <section>
@@ -40,7 +40,7 @@
                                 Jupyter Notebook
                             </div>
                             <small>
-                                <div>23.6 MB</div>
+                                <div>19.5 MB</div>
                             </small>
                         </div>
                         <div class="field language details">
@@ -68,12 +68,12 @@
                         <div class="field language details">
                             <div class="field">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                                    <path fill="#f1e05a" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                                    <path fill="#dea584" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                                 </svg>
-                                JavaScript
+                                Rust
                             </div>
                             <small>
-                                <div>1.34 MB</div>
+                                <div>978 kB</div>
                             </small>
                         </div>
                     </section>
@@ -114,12 +114,12 @@
                         <div class="field language details">
                             <div class="field">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
-                                    <path fill="#dea584" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
+                                    <path fill="#f1e05a" fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8z"/>
                                 </svg>
-                                Rust
+                                JavaScript
                             </div>
                             <small>
-                                <div>978 kB</div>
+                                <div>751 kB</div>
                             </small>
                         </div>
                     </section>
